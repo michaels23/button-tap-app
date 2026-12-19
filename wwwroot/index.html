@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TapBoard — API Button Console</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">TB</div>
+        <div>
+          <h1>TapBoard</h1>
+          <p class="subtitle">Dynamic API-driven button console</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="connection-badge" class="status-pill status-loading" role="status" aria-live="polite">
+          Loading buttons…
+        </span>
+        <button id="reload-btn" class="secondary-btn" type="button">Reload Buttons</button>
+        <button id="toggle-config-btn" class="secondary-btn" type="button" aria-expanded="true" aria-controls="api-config-panel">
+          API Config
+        </button>
+      </div>
+    </header>
+
+    <section id="api-config-panel" class="config-panel">
+      <form id="api-config-form" class="config-form">
+        <label for="api-url-input">API Endpoint &amp; Sheet ID (<code>?id=...</code> for sheet.php)</label>
+        <div class="config-input-row">
+          <input
+            id="api-url-input"
+            type="text"
+            value="https://mikesteigerwald.com/api/sheet.php"
+            placeholder="https://mikesteigerwald.com/api/sheet.php"
+            required
+          />
+          <input
+            id="sheet-id-input"
+            type="text"
+            value=""
+            placeholder="Sheet id (required for sheet.php)"
+          />
+          <button type="submit" class="primary-btn">Apply &amp; Reload</button>
+          <button id="reset-api-btn" type="button" class="secondary-btn">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <main class="workspace">
+      <section class="board-section" aria-labelledby="buttons-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="buttons-heading">Action Buttons</h2>
+            <p class="section-meta">
+              Fetched from <code id="active-endpoint-label">/api/buttons</code>
+              <span id="button-count-label"></span>
+            </p>
+          </div>
+        </div>
+
+        <div id="error-banner" class="error-banner" role="alert" hidden></div>
+
+        <div id="button-grid" class="button-grid" aria-live="polite">
+          <!-- Buttons are rendered dynamically from GET /api/buttons -->
+        </div>
+      </section>
+
+      <aside class="log-section" aria-labelledby="log-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="log-heading">Tap Event Log</h2>
+            <p class="section-meta">Latest <code>POST</code> payloads sent on tap</p>
+          </div>
+          <button id="clear-log-btn" class="ghost-btn" type="button">Clear</button>
+        </div>
+
+        <div id="last-response-card" class="last-response" hidden>
+          <div class="last-response-header">
+            <span class="badge-ok" id="last-status-badge">201 Created</span>
+            <span id="last-tap-time" class="mono-muted"></span>
+          </div>
+          <pre id="last-payload-preview" class="payload-preview"></pre>
+        </div>
+
+        <ul id="tap-log-list" class="tap-log-list">
+          <li class="empty-log">Tap any button to send its label and timestamp to the API.</li>
+        </ul>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

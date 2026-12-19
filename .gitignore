@@ -1,0 +1,12 @@
+# .NET / ASP.NET Core
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# OS / Editor
+.DS_Store
+Thumbs.db
